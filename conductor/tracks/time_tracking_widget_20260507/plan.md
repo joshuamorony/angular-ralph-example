@@ -74,7 +74,7 @@
   - All assertions are on rendered text content, button accessible name, or `service.entries()`. No reading of private fields, no spying on private component methods.
   - Run; confirm red. Commit failing tests.
 
-- [ ] Task: Implement `TimerWidget` to make tests pass
+- [x] Task: Implement `TimerWidget` to make tests pass 103eb1f
   - State signals (private):
     - `startedAt: WritableSignal<number | null>` — null when idle
     - `nowTick: WritableSignal<number>` — bumped by the interval
