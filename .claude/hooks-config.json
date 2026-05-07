@@ -1,0 +1,9 @@
+{
+	"_comment": "Configuration for the .claude/hooks/ safety hooks. See .claude/hooks/patterns/ for pattern definitions.",
+	"safety_level": "high",
+	"allowlist": {
+		"files": [],
+		"command_patterns": []
+	},
+	"log_dir": "~/.claude/hooks-logs"
+}

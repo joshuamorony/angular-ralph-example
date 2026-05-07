@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Wrapper: prefer Node primary impl, fall back to bash if Node isn't installed.
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if command -v node >/dev/null 2>&1; then
+  exec node "$DIR/block-main-commits.js"
+else
+  exec bash "$DIR/block-main-commits.sh"
+fi

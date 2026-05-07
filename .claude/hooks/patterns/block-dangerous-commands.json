@@ -1,0 +1,33 @@
+{
+  "_license": "Patterns derived from karanb192/claude-code-hooks (MIT License). See https://github.com/karanb192/claude-code-hooks/blob/main/LICENSE",
+  "_description": "Regex strings are JavaScript-compatible. The bash fallback uses bash =~ (POSIX ERE) and may skip patterns using JS-specific syntax (lookaheads, etc.) — fallback fails-open, which is the safe direction.",
+  "patterns": [
+    { "id": "rm-home",          "level": "critical", "regex": "\\brm\\s+(-.+\\s+)*[\"']?~/?[\"']?(\\s|$|[;&|])",                                      "reason": "rm targeting home directory" },
+    { "id": "rm-home-var",      "level": "critical", "regex": "\\brm\\s+(-.+\\s+)*[\"']?\\$HOME[\"']?(\\s|$|[;&|])",                                  "reason": "rm targeting $HOME" },
+    { "id": "rm-home-trailing", "level": "critical", "regex": "\\brm\\s+.+\\s+[\"']?(~/?|\\$HOME)[\"']?(\\s*$|[;&|])",                                "reason": "rm with trailing ~/ or $HOME" },
+    { "id": "rm-root",          "level": "critical", "regex": "\\brm\\s+(-.+\\s+)*/(\\*|\\s|$|[;&|])",                                                "reason": "rm targeting root filesystem" },
+    { "id": "rm-system",        "level": "critical", "regex": "\\brm\\s+(-.+\\s+)*/(etc|usr|var|bin|sbin|lib|boot|dev|proc|sys)(/|\\s|$)",            "reason": "rm targeting system directory" },
+    { "id": "rm-cwd",           "level": "critical", "regex": "\\brm\\s+(-.+\\s+)*(\\./?|\\*|\\./\\*)(\\s|$|[;&|])",                                  "reason": "rm deleting current directory contents" },
+    { "id": "dd-disk",          "level": "critical", "regex": "\\bdd\\b.+of=/dev/(sd[a-z]|nvme|hd[a-z]|vd[a-z]|xvd[a-z])",                           "reason": "dd writing to disk device" },
+    { "id": "mkfs",             "level": "critical", "regex": "\\bmkfs(\\.\\w+)?\\s+/dev/(sd[a-z]|nvme|hd[a-z]|vd[a-z])",                             "reason": "mkfs formatting disk" },
+    { "id": "fork-bomb",        "level": "critical", "regex": ":\\(\\)\\s*\\{.*:\\s*\\|\\s*:.*&",                                                     "reason": "fork bomb detected" },
+
+    { "id": "curl-pipe-sh",     "level": "high",     "regex": "\\b(curl|wget)\\b.+\\|\\s*(ba)?sh\\b",                                                 "reason": "piping URL to shell (RCE risk)" },
+    { "id": "git-force-main",   "level": "high",     "regex": "\\bgit\\s+push\\b(?!.+--force-with-lease).+(--force|-f)\\b.+\\b(main|master)\\b",      "reason": "force push to main/master", "js_only": true },
+    { "id": "git-reset-hard",   "level": "high",     "regex": "\\bgit\\s+reset\\s+--hard",                                                            "reason": "git reset --hard loses uncommitted work" },
+    { "id": "git-clean-f",      "level": "high",     "regex": "\\bgit\\s+clean\\s+(-\\w*f|-f)",                                                       "reason": "git clean -f deletes untracked files" },
+    { "id": "chmod-777",        "level": "high",     "regex": "\\bchmod\\b.+\\b777\\b",                                                               "reason": "chmod 777 is a security risk" },
+    { "id": "cat-env",          "level": "high",     "regex": "\\b(cat|less|head|tail|more)\\s+\\.env\\b",                                            "reason": "reading .env file exposes secrets" },
+    { "id": "cat-secrets",      "level": "high",     "regex": "\\b(cat|less|head|tail|more)\\b.+(credentials|secrets?|\\.pem|\\.key|id_rsa|id_ed25519)", "reason": "reading secrets file", "flags": "i" },
+    { "id": "env-dump",         "level": "high",     "regex": "\\bprintenv\\b|(?:^|[;&|]\\s*)env\\s*(?:$|[;&|])",                                    "reason": "env dump may expose secrets" },
+    { "id": "echo-secret",      "level": "high",     "regex": "\\becho\\b.+\\$\\w*(SECRET|KEY|TOKEN|PASSWORD|API_|PRIVATE)",                          "reason": "echoing secret variable", "flags": "i" },
+    { "id": "docker-vol-rm",    "level": "high",     "regex": "\\bdocker\\s+volume\\s+(rm|prune)",                                                    "reason": "docker volume deletion loses data" },
+    { "id": "rm-ssh",           "level": "high",     "regex": "\\brm\\b.+\\.ssh/(id_|authorized_keys|known_hosts)",                                   "reason": "deleting SSH keys" },
+
+    { "id": "git-force-any",    "level": "strict",   "regex": "\\bgit\\s+push\\b(?!.+--force-with-lease).+(--force|-f)\\b",                           "reason": "force push (use --force-with-lease)", "js_only": true },
+    { "id": "git-checkout-dot", "level": "strict",   "regex": "\\bgit\\s+checkout\\s+\\.",                                                            "reason": "git checkout . discards changes" },
+    { "id": "sudo-rm",          "level": "strict",   "regex": "\\bsudo\\s+rm\\b",                                                                     "reason": "sudo rm has elevated privileges" },
+    { "id": "docker-prune",     "level": "strict",   "regex": "\\bdocker\\s+(system|image)\\s+prune",                                                 "reason": "docker prune removes images" },
+    { "id": "crontab-r",        "level": "strict",   "regex": "\\bcrontab\\s+-r",                                                                     "reason": "removes all cron jobs" }
+  ]
+}

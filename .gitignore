@@ -42,3 +42,14 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+# --- ralph-init (added by installer) ---
+# Per-developer ralph config (copy from .ralph-init.example.json and edit)
+.ralph-init.json
+# Ralph autonomous agent working state (not git-tracked)
+conductor/ralph/state.json
+conductor/ralph/summary.md
+conductor/ralph/stop
+# Claude Code local overrides (copy from .claude/settings.local.json.example)
+.claude/settings.local.json
+# Claude Code hooks logs (only if hooks-config.json points log_dir inside repo)
+.claude/hooks-logs/

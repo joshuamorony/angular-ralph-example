@@ -1,0 +1,13 @@
+{
+  "_license": "Original work; not derived from karanb192/claude-code-hooks.",
+  "_description": "Patterns for the block-main-commits hook. When the current branch is one of protected_branches, any Bash command matching one of these patterns is blocked.",
+
+  "protected_branches": ["main", "master"],
+
+  "patterns": [
+    { "id": "git-commit",     "regex": "\\bgit\\s+commit\\b",           "reason": "Direct commit on protected branch; use a feature branch and open a PR" },
+    { "id": "git-merge",      "regex": "\\bgit\\s+merge\\b",            "reason": "Direct merge on protected branch; merges should go through PRs" },
+    { "id": "git-reset-hard", "regex": "\\bgit\\s+reset\\s+--hard\\b",  "reason": "git reset --hard on a protected branch destroys history" },
+    { "id": "git-rebase",     "regex": "\\bgit\\s+rebase\\b",           "reason": "Rebase on a protected branch rewrites shared history" }
+  ]
+}

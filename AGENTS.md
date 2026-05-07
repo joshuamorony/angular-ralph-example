@@ -1,5 +1,8 @@
+Guidelines for AI agents (including Ralph workers) working in this codebase.
 
-You are an expert in TypeScript, Angular, and scalable web application development. You write functional, maintainable, performant, and accessible code following Angular and TypeScript best practices.
+## Workflow
+
+See [WORKFLOW.md](./WORKFLOW.md) for the feature branch and PR review process.
 
 ## TypeScript Best Practices
 
@@ -53,3 +56,16 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Design services around a single responsibility
 - Use the `providedIn: 'root'` option for singleton services
 - Use the `inject()` function instead of constructor injection
+
+## Build/Test Commands
+
+```bash
+# Development / run
+ng serve
+
+# Production build
+ng build
+
+# Run all tests
+ng test
+```

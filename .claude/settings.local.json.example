@@ -1,0 +1,9 @@
+{
+	"//": "Copy this file to .claude/settings.local.json and edit the absolute path to match your machine. settings.local.json is gitignored and holds per-developer overrides — Claude Code merges it on top of settings.json.",
+	"permissions": {
+		"additionalDirectories": [
+			"/ABSOLUTE/PATH/TO/angular-ralph-example-worktrees"
+		],
+		"allow": []
+	}
+}

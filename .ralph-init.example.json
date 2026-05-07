@@ -1,0 +1,43 @@
+{
+  "template_version": "0.1.0",
+  "project": {
+    "name": "angular-ralph-example",
+    "display_name": "angular-ralph-example",
+    "description": ""
+  },
+  "github": {
+    "_comment": "Your GitHub username. Used by ralph scripts to detect LGTM comments on PRs.",
+    "username": "YOUR_GITHUB_USERNAME"
+  },
+  "agent": {
+    "_comment": "Active CLI is selected by .agent.cli (must match a file in conductor/ralph/cli/). Per-CLI knobs live in agent.<cli_name> sub-objects.",
+    "cli": "claude",
+    "max_runtime_hours": 8,
+    "max_iterations": 50,
+    "claude": {
+      "model": "claude-opus-4-6",
+      "effort": "max"
+    },
+    "opencode": {
+      "model": "anthropic/claude-opus-4-6"
+    },
+    "codex": {
+      "model": "o3",
+      "reasoning_effort": "high"
+    }
+  },
+  "worktree": {
+    "_comment": "absolute_path is optional; ralph scripts default to a sibling directory next to the repo. Only set if you want worktrees elsewhere.",
+    "dir_name": "angular-ralph-example-worktrees",
+    "absolute_path": ""
+  },
+  "git": {
+    "default_branch": "main"
+  },
+  "workflow": {
+    "commit_scopes": "core, build, conductor"
+  },
+  "hooks": {
+    "log_dir": "~/.claude/hooks-logs"
+  }
+}
