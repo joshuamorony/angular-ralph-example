@@ -139,7 +139,7 @@
   - Optional smoke test in `home.spec.ts`: creates the component and asserts both child selectors are present in the DOM. Skip if it does not add value.
   - Commit as `feat(core): ...`.
 
-- [ ] Task: Wire routing in `src/app/app.routes.ts`
+- [x] Task: Wire routing in `src/app/app.routes.ts` 37e4e08
   - Replace the empty `routes` array with:
     ```ts
     import { Routes } from '@angular/router';
