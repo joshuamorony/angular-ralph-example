@@ -37,7 +37,7 @@
 
 <!-- depends: phase_1 -->
 
-- [ ] Task: TDD `formatDurationMsAsHHMMSS` helper at `src/app/time-tracking/duration-format.ts`
+- [x] Task: TDD `formatDurationMsAsHHMMSS` helper at `src/app/time-tracking/duration-format.ts` fac4a53
   - Spec file `duration-format.spec.ts` first. Cases:
     - `0` → `"00:00:00"`
     - `1_000` → `"00:00:01"`
