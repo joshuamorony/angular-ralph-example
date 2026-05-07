@@ -112,14 +112,15 @@ describe('TimerWidget', () => {
   });
 
   it('clears interval on destroy so no further ticks occur', () => {
+    const baselineTimerCount = vi.getTimerCount();
+
     getButton().click();
     fixture.detectChanges();
 
+    expect(vi.getTimerCount()).toBeGreaterThan(baselineTimerCount);
+
     fixture.destroy();
 
-    const addEntrySpy = vi.spyOn(service, 'addEntry');
-    vi.advanceTimersByTime(5_000);
-
-    expect(addEntrySpy).not.toHaveBeenCalled();
+    expect(vi.getTimerCount()).toBe(baselineTimerCount);
   });
 });
