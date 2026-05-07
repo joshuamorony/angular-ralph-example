@@ -51,7 +51,7 @@
   - Run; confirm red. Commit failing test.
   - Implement the helper as a pure function. Run; confirm green. Commit implementation.
 
-- [ ] Task: Scaffold `TimerWidget` standalone component at `src/app/time-tracking/timer-widget.ts`
+- [x] Task: Scaffold `TimerWidget` standalone component at `src/app/time-tracking/timer-widget.ts` 5598d9e
   - `@Component({ selector: 'app-timer-widget', changeDetection: ChangeDetectionStrategy.OnPush, template: '...' })` (inline template)
   - Inject `TimeEntriesService` via `inject()`
   - No logic yet beyond rendering an empty container — just enough for the spec file's TestBed setup to compile.
