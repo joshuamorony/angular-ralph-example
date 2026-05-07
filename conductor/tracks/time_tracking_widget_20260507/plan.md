@@ -57,7 +57,7 @@
   - No logic yet beyond rendering an empty container — just enough for the spec file's TestBed setup to compile.
   - Commit as `feat(core): scaffold timer widget` (no behavior yet).
 
-- [ ] Task: Write failing tests for `TimerWidget` in `src/app/time-tracking/timer-widget.spec.ts`
+- [x] Task: Write failing tests for `TimerWidget` in `src/app/time-tracking/timer-widget.spec.ts` 2bde0e2
   - Use Vitest fake timers: `vi.useFakeTimers()` in `beforeEach`, `vi.useRealTimers()` in `afterEach`. Pin wall clock with `vi.setSystemTime(new Date('2026-05-07T10:00:00Z'))` so `Date.now()` is deterministic.
   - Each test should: create the component via TestBed, get a real `TimeEntriesService` from the injector, query the toggle button via its accessible role/name, and drive interactions through `button.click()` + `fixture.detectChanges()` + `vi.advanceTimersByTime(...)`.
   - Test cases:
