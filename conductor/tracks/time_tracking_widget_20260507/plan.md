@@ -154,7 +154,7 @@
     ```
   - Use the actual exported class name from `home.ts`; adjust if your implementation uses a different name (e.g., `Home`).
 
-- [ ] Task: Replace placeholder content in `src/app/app.html`, `src/app/app.css`, and update `src/app/app.spec.ts`
+- [x] Task: Replace placeholder content in `src/app/app.html`, `src/app/app.css`, and update `src/app/app.spec.ts` c9713b0
   - `app.html`: contents become exactly `<router-outlet />`
   - `app.css`: empty file (or remove the `styleUrl` reference and delete the file — pick one and be consistent)
   - `app.ts`: remove the unused `title` signal if nothing references it after the placeholder is gone
