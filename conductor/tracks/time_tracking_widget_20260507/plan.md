@@ -105,7 +105,7 @@
     - clicking the delete button on a specific row removes that entry from `service.entries()` and from the rendered list; the other entry remains
   - Run; confirm red. Commit failing tests.
 
-- [ ] Task: Implement `EntriesList` standalone component at `src/app/time-tracking/entries-list.ts`
+- [x] Task: Implement `EntriesList` standalone component at `src/app/time-tracking/entries-list.ts` 30ae396
   - `selector: 'app-entries-list'`, OnPush, inline template
   - Inject `TimeEntriesService`; expose `entries = service.entries` for the template
   - Template structure (inline):
