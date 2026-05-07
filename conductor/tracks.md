@@ -18,3 +18,9 @@ Format:
 
 Mark `[x]` when all phase PRs are merged.
 -->
+
+## [ ] Track: Time Tracking Widget (MVP)
+
+_Link: [./conductor/tracks/time_tracking_widget_20260507/](./conductor/tracks/time_tracking_widget_20260507/)_
+
+_First feature for the app: a home page with a Start/Stop timer that logs each session as an entry in a deletable, newest-first list. In-memory only; lays the groundwork for follow-up tracks (persistence, labels, edit, etc.)._
