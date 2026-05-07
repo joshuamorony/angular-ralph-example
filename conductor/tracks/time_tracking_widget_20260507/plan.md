@@ -24,7 +24,7 @@
   - All assertions go through the public API (`entries`, `addEntry`, `removeEntry`). No spying on private methods, no reading internal fields.
   - Run the test command, confirm these fail (red), and commit the failing tests as a single `test(core): ...` commit so the red state is recorded.
 
-- [~] Task: Implement `TimeEntriesService` in `src/app/time-tracking/time-entries.ts` to make all tests pass
+- [x] Task: Implement `TimeEntriesService` in `src/app/time-tracking/time-entries.ts` to make all tests pass 0f29b01
   - `@Injectable({ providedIn: 'root' })`
   - Internal `WritableSignal<TimeEntry[]>` storing entries in insertion order
   - Public `entries` exposed as a `computed()` returning a newest-first array (`[...internal()].reverse()` or equivalent)
