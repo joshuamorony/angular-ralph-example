@@ -3,9 +3,18 @@ import { TimeEntry } from './time-entry';
 
 @Injectable({ providedIn: 'root' })
 export class TimeEntriesService {
-  readonly entries = computed(() => [] as TimeEntry[]);
+  private readonly store = signal<TimeEntry[]>([]);
 
-  addEntry(_input: Omit<TimeEntry, 'id'>): void {}
+  readonly entries = computed(() => [...this.store()].reverse());
 
-  removeEntry(_id: string): void {}
+  addEntry(input: Omit<TimeEntry, 'id'>): void {
+    this.store.update((current) => [
+      ...current,
+      { ...input, id: crypto.randomUUID() },
+    ]);
+  }
+
+  removeEntry(id: string): void {
+    this.store.update((current) => current.filter((e) => e.id !== id));
+  }
 }
