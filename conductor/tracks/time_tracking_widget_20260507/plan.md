@@ -8,7 +8,7 @@
 
 <!-- depends: none -->
 
-- [ ] Task: Create `TimeEntry` interface in `src/app/time-tracking/time-entry.ts`
+- [x] Task: Create `TimeEntry` interface in `src/app/time-tracking/time-entry.ts` bc901ba
   - Fields: `id: string`, `durationMs: number`, `startedAt: number`, `endedAt: number`
   - Use `number` (epoch milliseconds) for timestamps. Do not store `Date` instances.
   - Export the interface; do not add helper functions in this file.
