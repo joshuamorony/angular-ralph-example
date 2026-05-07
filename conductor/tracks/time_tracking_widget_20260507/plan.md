@@ -96,7 +96,7 @@
 
 <!-- depends: phase_2 -->
 
-- [ ] Task: Write failing tests for `EntriesList` in `src/app/time-tracking/entries-list.spec.ts`
+- [x] Task: Write failing tests for `EntriesList` in `src/app/time-tracking/entries-list.spec.ts` 8362994
   - Use a real `TimeEntriesService` from TestBed; seed via `service.addEntry(...)`.
   - Test cases:
     - with no entries, the rendered output contains the empty-state copy ("No time entries yet" or whatever the implementation uses) and does NOT render any list items
