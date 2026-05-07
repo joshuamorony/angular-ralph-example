@@ -131,7 +131,7 @@
   - Use native `@if`/`@for` only; never `*ngIf`/`*ngFor`. No `ngClass`/`ngStyle`.
   - Run tests; confirm green. Commit as `feat(core): ...`.
 
-- [ ] Task: Create `HomePage` standalone component at `src/app/home/home.ts`
+- [x] Task: Create `HomePage` standalone component at `src/app/home/home.ts` 3112911
   - `selector: 'app-home'`, OnPush, inline template
   - Imports: `TimerWidget`, `EntriesList`
   - Template: a heading (e.g., `<h1>Time tracker</h1>`) followed by `<app-timer-widget />` and then `<app-entries-list />`
