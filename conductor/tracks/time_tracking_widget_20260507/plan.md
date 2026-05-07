@@ -13,7 +13,7 @@
   - Use `number` (epoch milliseconds) for timestamps. Do not store `Date` instances.
   - Export the interface; do not add helper functions in this file.
 
-- [ ] Task: Write failing tests for `TimeEntriesService` in `src/app/time-tracking/time-entries.spec.ts`
+- [x] Task: Write failing tests for `TimeEntriesService` in `src/app/time-tracking/time-entries.spec.ts` d89958b
   - Test cases (each one a separate `it`):
     - starts with `entries()` returning an empty array
     - `addEntry({ durationMs, startedAt, endedAt })` causes `entries()` to contain one item, with the same field values plus a non-empty `id` string
@@ -24,7 +24,7 @@
   - All assertions go through the public API (`entries`, `addEntry`, `removeEntry`). No spying on private methods, no reading internal fields.
   - Run the test command, confirm these fail (red), and commit the failing tests as a single `test(core): ...` commit so the red state is recorded.
 
-- [ ] Task: Implement `TimeEntriesService` in `src/app/time-tracking/time-entries.ts` to make all tests pass
+- [~] Task: Implement `TimeEntriesService` in `src/app/time-tracking/time-entries.ts` to make all tests pass
   - `@Injectable({ providedIn: 'root' })`
   - Internal `WritableSignal<TimeEntry[]>` storing entries in insertion order
   - Public `entries` exposed as a `computed()` returning a newest-first array (`[...internal()].reverse()` or equivalent)
